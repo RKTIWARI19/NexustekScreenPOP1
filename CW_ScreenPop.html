@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConnectWise Screen Pop</title>
+<style>
+:root{--blue:#0078d4;--blue-dk:#005a9e;--bg:#f4f6f9;--card:#fff;--border:#e2e6ed;--text:#1a1a2e;--muted:#6b7280;--light:#f0f4f8;--radius:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:13px;color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:100%;min-height:100vh}
+
+/* Header */
+.hdr{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dk) 100%);color:#fff;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;position:relative}
+.avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:2.5px solid rgba(255,255,255,.35);flex-shrink:0;letter-spacing:-1px}
+.hdr-info{flex:1;min-width:0}
+.hdr-info h1{font-size:18px;font-weight:700;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-info .title{font-size:13px;opacity:.9;font-weight:500}
+.hdr-info .company{font-size:12px;opacity:.72;margin-top:2px}
+.hdr-info .sector{display:inline-block;margin-top:5px;padding:2px 12px;background:rgba(255,255,255,.14);border-radius:20px;font-size:11px;font-weight:500}
+.hdr-info .client-status{font-size:12px;opacity:.65;margin-top:3px}
+.yos{position:absolute;right:20px;top:18px;background:rgba(255,255,255,.1);border:2.5px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;text-align:center;backdrop-filter:blur(4px)}
+.yos .num{font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px}
+.yos .lbl{font-size:8.5px;text-transform:uppercase;letter-spacing:.7px;opacity:.8;margin-top:2px;line-height:1.3}
+
+/* Warning banner */
+.warn{background:#fef3c7;color:#92400e;padding:10px 20px;font-size:12px;font-weight:600;border-bottom:1px solid #fcd34d;display:flex;align-items:center;gap:8px}
+.warn-red{background:#fee2e2;color:#991b1b;border-bottom-color:#fca5a5}
+
+/* Quick info */
+.quick{display:flex;gap:20px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap;font-size:12px}
+.quick .qi{display:flex;align-items:center;gap:4px}
+.quick .qi-label{color:var(--muted);font-size:11px}
+.quick a{color:var(--blue);text-decoration:none}
+.quick a:hover{text-decoration:underline}
+
+/* Badges */
+.badges{display:flex;gap:5px;padding:6px 20px 8px;background:var(--card);flex-wrap:wrap}
+.badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:10.5px;font-weight:600;letter-spacing:.2px}
+.b-blue{background:#dbeafe;color:#1e40af}.b-green{background:#dcfce7;color:#166534}.b-purple{background:#f3e8ff;color:#6b21a8}.b-teal{background:#ccfbf1;color:#115e59}.b-yellow{background:#fef9c3;color:#854d0e}.b-red{background:#fee2e2;color:#991b1b}.b-gray{background:#f3f4f6;color:#374151}
+
+/* Actions */
+.actions{display:flex;gap:8px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;border:1.5px solid var(--border);color:var(--blue);background:#fafbfc;transition:all .15s}
+.btn:hover{background:#e8f0fe;border-color:var(--blue)}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-dk)}
+
+/* Sections */
+.section{margin:10px 12px;background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+.section-head{background:var(--light);padding:10px 16px;font-weight:700;font-size:13px;color:#1e3a5f;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;letter-spacing:-.2px}
+.row{display:flex;padding:7px 16px;border-bottom:1px solid #f5f5f5;align-items:center}
+.row:last-child{border-bottom:none}
+.row .k{width:140px;color:var(--muted);font-size:12px;flex-shrink:0}
+.row .v{flex:1;font-size:13px;color:var(--text);font-weight:500}
+.svc-item{padding:8px 16px;border-bottom:1px solid #f5f5f5;font-size:13px;color:#374151}
+.svc-item:last-child{border-bottom:none}
+
+/* Multi-contact */
+.mc-card{display:flex;padding:10px 16px;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:background .12s;align-items:center;gap:12px}
+.mc-card:hover{background:#f0f7ff}
+.mc-card.active{background:#eff6ff}
+.mc-name{font-weight:600;color:var(--blue);font-size:13px;min-width:120px}
+.mc-detail{color:#374151;font-size:12px}
+
+/* Tabs */
+.tabs{display:flex;background:var(--card);margin:10px 12px 0;border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--border);border-bottom:none;overflow:hidden}
+.tab{flex:1;padding:11px 16px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;text-align:center;text-transform:uppercase;letter-spacing:.5px;border-bottom:2.5px solid transparent;transition:all .15s;background:transparent}
+.tab:hover{color:var(--blue);background:rgba(0,120,212,.03)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:rgba(0,120,212,.04)}
+.tab-content{display:none;margin:0 12px;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:var(--card);overflow:hidden}
+.tab-content.active{display:block}
+
+/* Ticket cards */
+.ticket{padding:12px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .12s}
+.ticket:hover{background:#f8faff}
+.ticket:last-child{border-bottom:none}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.ticket-id{font-weight:700;color:var(--blue);font-size:13px}
+.ticket-meta{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Project cards */
+.project{padding:12px 16px;border-bottom:1px solid #f0f0f0}
+.project:last-child{border-bottom:none}
+.project-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.project-name{font-weight:700;color:#1e3a5f;font-size:13px}
+.project-link{font-size:11px;color:var(--blue);text-decoration:none;font-weight:600}
+
+/* No data */
+.empty{text-align:center;padding:28px 16px;color:#b0b8c4;font-size:13px}
+
+/* Footer */
+.footer{padding:12px 20px;text-align:center;font-size:11px;color:#b0b8c4;margin-top:10px;border-top:1px solid var(--border);background:var(--card)}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.section,.tabs,.tab-content,.actions,.quick,.badges{animation:fadeIn .3s ease both}
+.section:nth-child(2){animation-delay:.05s}.section:nth-child(3){animation-delay:.1s}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var CW='https://na.myconnectwise.net/v4_6_release/services/system_io/router/openrecord.rails';
+function p(k){return decodeURIComponent(new URLSearchParams(location.search).get(k)||'')}
+function e(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function ini(n){if(!n)return'?';var p=n.trim().split(/\s+/);return p.length>1?p[0][0]+p[p.length-1][0]:p[0][0]}
+function openCW(t,id){window.open(CW+'?recType='+t+'&recid='+id,'_blank')}
+
+var D={
+cn:p('contactName'),ct:p('contactTitle'),co:p('companyName'),coId:p('companyId'),
+cId:p('contactId'),em:p('email'),di:p('direct'),mo:p('mobile'),
+ty:p('types'),st:p('status'),se:p('sector'),yr:p('years')||'0',
+pe:p('primEng'),am:p('acctMgr'),vc:p('vcio'),sol:p('solEng'),
+sv:p('services'),tk:p('tickets'),pj:p('projects'),cls:p('contacts'),
+cc:p('contactCount')||'0',mc:p('multiContact'),fd:p('found'),ani:p('ani')
+};
+
+var h='';
+// Zero contact warning
+if(D.fd==='0'){h+='<div class="warn warn-red">⚠ No matching contact found for '+e(D.ani)+' — showing as Unknown Caller</div>'}
+// Multi-contact warning  
+if(D.mc==='1'&&D.cc!=='1'){h+='<div class="warn">👥 '+e(D.cc)+' contacts match this phone number — first contact shown below</div>'}
+
+// Header
+h+='<div class="hdr"><div class="avatar">'+e(ini(D.cn))+'</div><div class="hdr-info">';
+h+='<h1>'+e(D.cn)+'</h1>';
+if(D.ct)h+='<div class="title">'+e(D.ct)+'</div>';
+h+='<div class="company">'+e(D.am?D.am+' · ':'')+e(D.co)+'</div>';
+if(D.se)h+='<span class="sector">'+e(D.se)+'</span>';
+if(D.st)h+='<div class="client-status">'+e(D.st)+'</div>';
+h+='</div>';
+h+='<div class="yos"><div class="num">'+e(D.yr)+'</div><div class="lbl">Company<br>Years</div></div></div>';
+
+// Quick info
+h+='<div class="quick">';
+h+='<span class="qi"><span class="qi-label">Direct:</span> <a href="tel:'+e(D.di)+'">'+e(D.di)+'</a></span>';
+h+='<span class="qi"><span class="qi-label">Mobile:</span> <a href="tel:'+e(D.mo)+'">'+e(D.mo)+'</a></span>';
+h+='<span class="qi"><span class="qi-label">Email:</span> <a href="mailto:'+e(D.em)+'">'+e(D.em)+'</a></span>';
+h+='</div>';
+
+// Type badges
+if(D.ty){
+  h+='<div class="badges">';
+  var cols=['b-blue','b-purple','b-teal','b-green','b-yellow'];
+  D.ty.split(',').forEach(function(t,i){t=t.trim();if(t)h+='<span class="badge '+cols[i%cols.length]+'">'+e(t)+'</span>'});
+  h+='</div>';
+}
+
+// Multi-contact section
+if(D.mc==='1'&&D.cls){
+  h+='<div class="section"><div class="section-head">👥 All Matching Contacts</div>';
+  D.cls.split('||').forEach(function(row,i){
+    var f=row.split('~');if(f.length<2)return;
+    h+='<div class="mc-card'+(i===0?' active':'')+'" onclick="openCW(\'ContactFV\',\''+e(f[0])+'\')">';
+    h+='<div class="mc-name">'+e(f[1])+'</div>';
+    h+='<div class="mc-detail">'+e(f[2]||'')+(f[3]?' — '+e(f[3]):'')+'</div></div>';
+  });
+  h+='</div>';
+}
+
+// Actions
+h+='<div class="actions">';
+h+='<a class="btn btn-primary" onclick="openCW(\'ContactFV\',\''+e(D.cId)+'\')">🔗 Open in CRM</a>';
+h+='<a class="btn" href="mailto:'+e(D.em)+'">✉️ Email</a>';
+h+='<a class="btn" href="tel:'+e(D.di)+'">📞 Call</a>';
+h+='</div>';
+
+// Account Team
+h+='<div class="section"><div class="section-head">👥 Account Team</div>';
+[['Primary Engineer',D.pe],['Account Mgr',D.am],['vCIO',D.vc],['Solutions Engineer',D.sol]].forEach(function(r){
+  h+='<div class="row"><div class="k">'+r[0]+'</div><div class="v">'+(e(r[1])||'—')+'</div></div>';
+});
+h+='</div>';
+
+// Services
+h+='<div class="section"><div class="section-head">🛠️ Services We Provide</div>';
+if(D.sv){D.sv.split('|').forEach(function(s){if(s)h+='<div class="svc-item">'+e(s)+'</div>'})}
+else{h+='<div class="empty">No active agreements</div>'}
+h+='</div>';
+
+// Tabs
+h+='<div class="tabs"><div class="tab active" onclick="sw(0)">SD Tickets</div><div class="tab" onclick="sw(1)">Projects</div></div>';
+
+// Tickets
+h+='<div class="tab-content active" id="tc0">';
+if(D.tk){
+  D.tk.split('||').forEach(function(row){
+    var f=row.split('~');if(f.length<2)return;
+    h+='<div class="ticket" onclick="openCW(\'ServiceFV\',\''+e(f[0])+'\')">';
+    h+='<div class="ticket-head"><span class="ticket-id">#'+e(f[0])+' '+e(f[1])+'</span></div>';
+    h+='<div class="ticket-meta">';
+    if(f[5])h+='<span class="badge b-gray">'+e(f[5])+'</span>';
+    h+='</div></div>';
+  });
+}else{h+='<div class="empty">No open tickets found</div>'}
+h+='</div>';
+
+// Projects
+h+='<div class="tab-content" id="tc1">';
+if(D.pj){
+  D.pj.split('||').forEach(function(row){
+    var f=row.split('~');if(f.length<2)return;
+    h+='<div class="project"><div class="project-head"><span class="project-name">'+e(f[1])+'</span>';
+    h+='<a class="project-link" onclick="openCW(\'ProjectHeaderFV\',\''+e(f[0])+'\')">view in CRM →</a></div>';
+    h+='<div class="row"><div class="k">Project #</div><div class="v">'+e(f[0])+'</div></div>';
+    h+='</div>';
+  });
+}else{h+='<div class="empty">No active projects</div>'}
+h+='</div>';
+
+h+='<div class="footer">ConnectWise · CXone Screen Pop · '+new Date().toLocaleString()+'</div>';
+
+document.getElementById('app').innerHTML=h;
+
+function sw(n){
+  document.querySelectorAll('.tab').forEach(function(t,i){t.className='tab'+(i===n?' active':'')});
+  document.querySelectorAll('.tab-content').forEach(function(c,i){c.className='tab-content'+(i===n?' active':'')});
+}
+</script>
+</body>
+</html>
