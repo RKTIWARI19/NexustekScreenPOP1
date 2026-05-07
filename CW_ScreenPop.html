@@ -4,219 +4,199 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ConnectWise Screen Pop</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0078d4;--blue-dk:#005a9e;--bg:#f4f6f9;--card:#fff;--border:#e2e6ed;--text:#1a1a2e;--muted:#6b7280;--light:#f0f4f8;--radius:10px}
+:root{--pri:#2a7ab5;--pri-dk:#1e5f8f;--bg:#eef1f5;--card:#fff;--border:#d8dce3;--text:#222;--muted:#717d8a;--section-head:#f5f7fa;--row-border:#eef0f3;--green-bg:#27ae60;--radius:4px;--shadow:0 1px 3px rgba(0,0,0,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:13px;color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.wrap{max-width:100%;min-height:100vh}
-
-/* Header */
-.hdr{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dk) 100%);color:#fff;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;position:relative}
-.avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:2.5px solid rgba(255,255,255,.35);flex-shrink:0;letter-spacing:-1px}
-.hdr-info{flex:1;min-width:0}
-.hdr-info h1{font-size:18px;font-weight:700;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hdr-info .title{font-size:13px;opacity:.9;font-weight:500}
-.hdr-info .company{font-size:12px;opacity:.72;margin-top:2px}
-.hdr-info .sector{display:inline-block;margin-top:5px;padding:2px 12px;background:rgba(255,255,255,.14);border-radius:20px;font-size:11px;font-weight:500}
-.hdr-info .client-status{font-size:12px;opacity:.65;margin-top:3px}
-.yos{position:absolute;right:20px;top:18px;background:rgba(255,255,255,.1);border:2.5px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;text-align:center;backdrop-filter:blur(4px)}
-.yos .num{font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px}
-.yos .lbl{font-size:8.5px;text-transform:uppercase;letter-spacing:.7px;opacity:.8;margin-top:2px;line-height:1.3}
-
-/* Warning banner */
-.warn{background:#fef3c7;color:#92400e;padding:10px 20px;font-size:12px;font-weight:600;border-bottom:1px solid #fcd34d;display:flex;align-items:center;gap:8px}
-.warn-red{background:#fee2e2;color:#991b1b;border-bottom-color:#fca5a5}
-
-/* Quick info */
-.quick{display:flex;gap:20px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap;font-size:12px}
-.quick .qi{display:flex;align-items:center;gap:4px}
-.quick .qi-label{color:var(--muted);font-size:11px}
-.quick a{color:var(--blue);text-decoration:none}
-.quick a:hover{text-decoration:underline}
-
-/* Badges */
-.badges{display:flex;gap:5px;padding:6px 20px 8px;background:var(--card);flex-wrap:wrap}
-.badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:10.5px;font-weight:600;letter-spacing:.2px}
-.b-blue{background:#dbeafe;color:#1e40af}.b-green{background:#dcfce7;color:#166534}.b-purple{background:#f3e8ff;color:#6b21a8}.b-teal{background:#ccfbf1;color:#115e59}.b-yellow{background:#fef9c3;color:#854d0e}.b-red{background:#fee2e2;color:#991b1b}.b-gray{background:#f3f4f6;color:#374151}
-
-/* Actions */
-.actions{display:flex;gap:8px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;border:1.5px solid var(--border);color:var(--blue);background:#fafbfc;transition:all .15s}
-.btn:hover{background:#e8f0fe;border-color:var(--blue)}
-.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-.btn-primary:hover{background:var(--blue-dk)}
-
-/* Sections */
-.section{margin:10px 12px;background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
-.section-head{background:var(--light);padding:10px 16px;font-weight:700;font-size:13px;color:#1e3a5f;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;letter-spacing:-.2px}
-.row{display:flex;padding:7px 16px;border-bottom:1px solid #f5f5f5;align-items:center}
-.row:last-child{border-bottom:none}
-.row .k{width:140px;color:var(--muted);font-size:12px;flex-shrink:0}
-.row .v{flex:1;font-size:13px;color:var(--text);font-weight:500}
-.svc-item{padding:8px 16px;border-bottom:1px solid #f5f5f5;font-size:13px;color:#374151}
+body{font-family:'Source Sans 3','Segoe UI',Tahoma,sans-serif;font-size:13px;color:var(--text);background:var(--bg)}
+a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{display:flex;align-items:center;gap:8px;padding:6px 16px;background:#3a3f47;color:#ccc;font-size:11px}
+.topbar .status{margin-left:auto;background:var(--green-bg);color:#fff;padding:2px 14px;border-radius:3px;font-size:11px;font-weight:600}
+.main{display:flex;flex-wrap:wrap;padding:12px;gap:12px;align-items:flex-start}
+.left{flex:1;min-width:320px}.right{width:320px;display:flex;flex-direction:column;gap:10px}
+.contact-hdr{display:flex;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;position:relative;box-shadow:var(--shadow)}
+.contact-avatar{width:50px;height:50px;border-radius:50%;background:#c8d0d8;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-avatar svg{width:28px;height:28px;fill:#fff}
+.contact-info{flex:1}
+.contact-info h1{font-size:16px;font-weight:700;margin-bottom:1px}
+.contact-info .title{font-size:13px;color:var(--pri);font-weight:600}
+.contact-info .acct-mgr{font-size:12px;color:var(--pri)}
+.contact-info .company a{font-size:13px;color:var(--pri);font-weight:500}
+.contact-info .sector{font-size:12px;color:var(--pri)}
+.contact-info .client-status{font-size:13px;color:var(--pri);margin-top:6px;font-weight:600}
+.contact-details{margin-top:6px;font-size:12.5px}.cd-row{margin-bottom:2px}
+.cd-label{font-weight:600}.cd-label a{color:var(--pri)}
+.edit-icon{color:var(--pri);cursor:pointer;font-size:11px;margin-left:4px}
+.contact-types{margin-top:6px;font-size:12px;color:var(--muted)}.contact-types b{color:var(--text)}
+.contact-actions{position:absolute;top:14px;right:16px;display:flex;gap:12px}
+.contact-actions a{font-size:12px;color:var(--pri);font-weight:500;cursor:pointer}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.panel-head{background:var(--section-head);padding:8px 14px;font-weight:700;font-size:13px;border-bottom:1px solid var(--border)}
+.panel-row{display:flex;padding:5px 14px;border-bottom:1px solid var(--row-border);font-size:12.5px}
+.panel-row:last-child{border-bottom:none}
+.pk{width:130px;color:var(--muted);font-size:12px}.pv{flex:1;font-weight:500}
+.yos-badge{background:var(--green-bg);color:#fff;border-radius:var(--radius);padding:12px 8px;text-align:center;width:90px;flex-shrink:0;box-shadow:var(--shadow)}
+.yos-num{font-size:32px;font-weight:800;line-height:1}
+.yos-lbl{font-size:10px;font-weight:600;line-height:1.3;margin-top:4px}
+.svc-item{padding:5px 14px;border-bottom:1px solid var(--row-border);font-size:12.5px}
 .svc-item:last-child{border-bottom:none}
-
-/* Multi-contact */
-.mc-card{display:flex;padding:10px 16px;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:background .12s;align-items:center;gap:12px}
-.mc-card:hover{background:#f0f7ff}
-.mc-card.active{background:#eff6ff}
-.mc-name{font-weight:600;color:var(--blue);font-size:13px;min-width:120px}
-.mc-detail{color:#374151;font-size:12px}
-
-/* Tabs */
-.tabs{display:flex;background:var(--card);margin:10px 12px 0;border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--border);border-bottom:none;overflow:hidden}
-.tab{flex:1;padding:11px 16px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;text-align:center;text-transform:uppercase;letter-spacing:.5px;border-bottom:2.5px solid transparent;transition:all .15s;background:transparent}
-.tab:hover{color:var(--blue);background:rgba(0,120,212,.03)}
-.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:rgba(0,120,212,.04)}
-.tab-content{display:none;margin:0 12px;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:var(--card);overflow:hidden}
-.tab-content.active{display:block}
-
-/* Ticket cards */
-.ticket{padding:12px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .12s}
-.ticket:hover{background:#f8faff}
-.ticket:last-child{border-bottom:none}
-.ticket-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.ticket-id{font-weight:700;color:var(--blue);font-size:13px}
-.ticket-meta{display:flex;gap:6px;flex-wrap:wrap}
-
-/* Project cards */
-.project{padding:12px 16px;border-bottom:1px solid #f0f0f0}
-.project:last-child{border-bottom:none}
+.tabs-bar{display:flex;background:var(--section-head);border:1px solid var(--border);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;box-shadow:var(--shadow)}
+.tab-btn{flex:1;padding:10px 12px;font-size:12px;font-weight:600;color:var(--muted);text-align:center;cursor:pointer;border-bottom:2px solid transparent;transition:all .12s}
+.tab-btn:hover{color:var(--pri)}
+.tab-btn.active{color:var(--text);background:var(--card);border-bottom-color:var(--pri)}
+.tab-panel{display:none;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tab-panel.active{display:block}
+.search-bar{display:flex;gap:6px;padding:8px 12px;align-items:center;border-bottom:1px solid var(--border);background:var(--section-head);flex-wrap:wrap}
+.search-bar input[type=text]{flex:1;min-width:100px;padding:5px 8px;border:1px solid var(--border);border-radius:3px;font-size:12px;font-family:inherit}
+.search-bar input[type=text]:focus{outline:none;border-color:var(--pri)}
+.search-bar label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.search-bar select{padding:4px 6px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;background:var(--card)}
+.ticket-row{display:flex;align-items:flex-start;padding:8px 12px;border-bottom:1px solid var(--row-border);cursor:pointer;transition:background .1s;gap:8px}
+.ticket-row:hover{background:#f0f5fa}
+.ticket-row:last-child{border-bottom:none}
+.ticket-row.hl{background:linear-gradient(90deg,#fefce8 0%,var(--card) 50%)}
+.tk-bullet{width:14px;height:14px;border-radius:50%;border:2px solid var(--pri);flex-shrink:0;margin-top:3px}
+.tk-body{flex:1;min-width:0}
+.tk-title{font-size:12.5px;font-weight:600}
+.tk-pri{font-size:11.5px;font-weight:600;margin-top:1px}
+.tk-pri.p1{color:#c0392b}.tk-pri.p2{color:#e67e22}.tk-pri.p3{color:#3498db}.tk-pri.p4{color:#2e8b57}
+.tk-date{font-size:11px;color:var(--muted);margin-top:1px}
+.tk-status{font-size:11.5px;min-width:60px;text-align:center}
+.tk-owner{font-size:12px;min-width:100px;text-align:right}
+.project-block{padding:10px 14px;border-bottom:1px solid var(--border)}
+.project-block:last-child{border-bottom:none}
 .project-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.project-name{font-weight:700;color:#1e3a5f;font-size:13px}
-.project-link{font-size:11px;color:var(--blue);text-decoration:none;font-weight:600}
-
-/* No data */
-.empty{text-align:center;padding:28px 16px;color:#b0b8c4;font-size:13px}
-
-/* Footer */
-.footer{padding:12px 20px;text-align:center;font-size:11px;color:#b0b8c4;margin-top:10px;border-top:1px solid var(--border);background:var(--card)}
-
-/* Animations */
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.section,.tabs,.tab-content,.actions,.quick,.badges{animation:fadeIn .3s ease both}
-.section:nth-child(2){animation-delay:.05s}.section:nth-child(3){animation-delay:.1s}
+.project-name{font-size:13px;font-weight:700}
+.project-link{font-size:11px;color:var(--pri);font-weight:500;cursor:pointer}
+.proj-row{display:flex;padding:2px 0;font-size:12px}
+.prk{width:160px;color:var(--muted)}.prv{flex:1}
+.mc-warn{background:#fff3cd;border:1px solid #ffc107;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;font-size:12px;color:#856404;font-weight:600;box-shadow:var(--shadow)}
+.mc-list{margin-top:6px}.mc-item{display:flex;gap:10px;padding:5px 8px;border-radius:3px;cursor:pointer;font-weight:500}
+.mc-item:hover{background:#fff8e1}.mc-item.first{background:#e8f4fd}
+.mc-name{color:var(--pri);font-weight:600;min-width:120px}.mc-detail{color:var(--muted);font-size:11.5px}
+.no-contact{background:#f8d7da;border:1px solid #f5c6cb;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;font-size:12px;color:#721c24;font-weight:600}
+.empty{text-align:center;padding:24px;color:#b0b8c4;font-size:12px}
+@media(max-width:720px){.main{flex-direction:column}.right{width:100%}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div id="app"></div>
 <script>
 var CW='https://na.myconnectwise.net/v4_6_release/services/system_io/router/openrecord.rails';
 function p(k){return decodeURIComponent(new URLSearchParams(location.search).get(k)||'')}
 function e(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
-function ini(n){if(!n)return'?';var p=n.trim().split(/\s+/);return p.length>1?p[0][0]+p[p.length-1][0]:p[0][0]}
 function openCW(t,id){window.open(CW+'?recType='+t+'&recid='+id,'_blank')}
 
-var D={
-cn:p('contactName'),ct:p('contactTitle'),co:p('companyName'),coId:p('companyId'),
-cId:p('contactId'),em:p('email'),di:p('direct'),mo:p('mobile'),
-ty:p('types'),st:p('status'),se:p('sector'),yr:p('years')||'0',
-pe:p('primEng'),am:p('acctMgr'),vc:p('vcio'),sol:p('solEng'),
+var D={cn:p('contactName'),ct:p('contactTitle'),co:p('companyName'),coId:p('companyId'),cId:p('contactId'),
+em:p('email'),di:p('direct'),mo:p('mobile'),ty:p('types'),st:p('status'),se:p('sector'),
+yr:p('years')||'0',pe:p('primEng'),am:p('acctMgr'),vc:p('vcio'),sol:p('solEng'),
 sv:p('services'),tk:p('tickets'),pj:p('projects'),cls:p('contacts'),
-cc:p('contactCount')||'0',mc:p('multiContact'),fd:p('found'),ani:p('ani')
-};
+cc:p('contactCount')||'0',mc:p('multiContact'),fd:p('found'),ani:p('ani')};
 
-var h='';
-// Zero contact warning
-if(D.fd==='0'){h+='<div class="warn warn-red">⚠ No matching contact found for '+e(D.ani)+' — showing as Unknown Caller</div>'}
-// Multi-contact warning  
-if(D.mc==='1'&&D.cc!=='1'){h+='<div class="warn">👥 '+e(D.cc)+' contacts match this phone number — first contact shown below</div>'}
+var yr=D.yr;if(yr.indexOf('.')>-1)yr=yr.substring(0,yr.indexOf('.'));if(!yr)yr='0';
 
-// Header
-h+='<div class="hdr"><div class="avatar">'+e(ini(D.cn))+'</div><div class="hdr-info">';
-h+='<h1>'+e(D.cn)+'</h1>';
-if(D.ct)h+='<div class="title">'+e(D.ct)+'</div>';
-h+='<div class="company">'+e(D.am?D.am+' · ':'')+e(D.co)+'</div>';
-if(D.se)h+='<span class="sector">'+e(D.se)+'</span>';
-if(D.st)h+='<div class="client-status">'+e(D.st)+'</div>';
-h+='</div>';
-h+='<div class="yos"><div class="num">'+e(D.yr)+'</div><div class="lbl">Company<br>Years</div></div></div>';
+var h='<div class="topbar"><span>🔍 '+e(D.ani)+'</span><span style="margin-left:12px">Idle</span><span class="status">Available ✓</span></div><div class="main"><div class="left">';
 
-// Quick info
-h+='<div class="quick">';
-h+='<span class="qi"><span class="qi-label">Direct:</span> <a href="tel:'+e(D.di)+'">'+e(D.di)+'</a></span>';
-h+='<span class="qi"><span class="qi-label">Mobile:</span> <a href="tel:'+e(D.mo)+'">'+e(D.mo)+'</a></span>';
-h+='<span class="qi"><span class="qi-label">Email:</span> <a href="mailto:'+e(D.em)+'">'+e(D.em)+'</a></span>';
-h+='</div>';
-
-// Type badges
-if(D.ty){
-  h+='<div class="badges">';
-  var cols=['b-blue','b-purple','b-teal','b-green','b-yellow'];
-  D.ty.split(',').forEach(function(t,i){t=t.trim();if(t)h+='<span class="badge '+cols[i%cols.length]+'">'+e(t)+'</span>'});
-  h+='</div>';
-}
-
-// Multi-contact section
+if(D.fd==='0')h+='<div class="no-contact">⚠ No matching contact found for '+e(D.ani)+' — Unknown Caller</div>';
 if(D.mc==='1'&&D.cls){
-  h+='<div class="section"><div class="section-head">👥 All Matching Contacts</div>';
-  D.cls.split('||').forEach(function(row,i){
-    var f=row.split('~');if(f.length<2)return;
-    h+='<div class="mc-card'+(i===0?' active':'')+'" onclick="openCW(\'ContactFV\',\''+e(f[0])+'\')">';
-    h+='<div class="mc-name">'+e(f[1])+'</div>';
-    h+='<div class="mc-detail">'+e(f[2]||'')+(f[3]?' — '+e(f[3]):'')+'</div></div>';
-  });
-  h+='</div>';
-}
+  h+='<div class="mc-warn">👥 '+e(D.cc)+' contacts match this phone number<div class="mc-list">';
+  D.cls.split('||').forEach(function(r,i){var f=r.split('~');if(f.length<2)return;
+    h+='<div class="mc-item'+(i===0?' first':'')+'" onclick="openCW(\'ContactFV\',\''+e(f[0])+'\')">';
+    h+='<span class="mc-name">'+e(f[1])+'</span><span class="mc-detail">'+e(f[2]||'')+(f[3]?' — '+e(f[3]):'')+'</span></div>'});
+  h+='</div></div>'}
 
-// Actions
-h+='<div class="actions">';
-h+='<a class="btn btn-primary" onclick="openCW(\'ContactFV\',\''+e(D.cId)+'\')">🔗 Open in CRM</a>';
-h+='<a class="btn" href="mailto:'+e(D.em)+'">✉️ Email</a>';
-h+='<a class="btn" href="tel:'+e(D.di)+'">📞 Call</a>';
+h+='<div class="contact-hdr"><div class="contact-avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg></div>';
+h+='<div class="contact-info"><h1>'+e(D.cn)+'</h1>';
+if(D.ct)h+='<div class="title">'+e(D.ct)+'</div>';
+if(D.am)h+='<div class="acct-mgr">'+e(D.am)+'</div>';
+h+='<div class="company"><a href="#" onclick="openCW(\'CompanyFV\',\''+e(D.coId)+'\');return false">'+e(D.co)+'</a></div>';
+if(D.se)h+='<div class="sector">'+e(D.se)+'</div>';
+if(D.st)h+='<div class="client-status">'+e(D.st)+'</div>';
+h+='<div class="contact-details">';
+if(D.di)h+='<div class="cd-row"><span class="cd-label">Direct:</span> <a href="tel:'+e(D.di)+'">'+e(D.di)+'</a> <span class="edit-icon">✏️</span></div>';
+if(D.mo)h+='<div class="cd-row"><span class="cd-label">Mobile:</span> <a href="tel:'+e(D.mo)+'">'+e(D.mo)+'</a> <span class="edit-icon">✏️</span></div>';
+if(D.em)h+='<div class="cd-row"><span class="cd-label">Email:</span> <a href="mailto:'+e(D.em)+'">'+e(D.em)+'</a> <span class="edit-icon">✏️</span></div>';
 h+='</div>';
-
-// Account Team
-h+='<div class="section"><div class="section-head">👥 Account Team</div>';
-[['Primary Engineer',D.pe],['Account Mgr',D.am],['vCIO',D.vc],['Solutions Engineer',D.sol]].forEach(function(r){
-  h+='<div class="row"><div class="k">'+r[0]+'</div><div class="v">'+(e(r[1])||'—')+'</div></div>';
-});
+if(D.ty)h+='<div class="contact-types"><b>Types:</b> '+e(D.ty)+'</div>';
 h+='</div>';
+h+='<div class="contact-actions"><a onclick="openCW(\'ContactFV\',\''+e(D.cId)+'\');return false">🔗 Open Contact in CRM</a></div></div>';
 
-// Services
-h+='<div class="section"><div class="section-head">🛠️ Services We Provide</div>';
-if(D.sv){D.sv.split('|').forEach(function(s){if(s)h+='<div class="svc-item">'+e(s)+'</div>'})}
-else{h+='<div class="empty">No active agreements</div>'}
-h+='</div>';
+// TABS
+h+='<div class="tabs-bar"><div class="tab-btn active" onclick="stab(0)">SD Tickets</div><div class="tab-btn" onclick="stab(1)">Opportunities</div><div class="tab-btn" onclick="stab(2)">Projects</div><div class="tab-btn" onclick="stab(3)">IOC Alerts</div></div>';
 
-// Tabs
-h+='<div class="tabs"><div class="tab active" onclick="sw(0)">SD Tickets</div><div class="tab" onclick="sw(1)">Projects</div></div>';
+// SD Tickets
+h+='<div class="tab-panel active" id="tp0"><div class="search-bar"><span>🔍</span><input type="text" placeholder="Search tickets..." id="tkS" oninput="fTk()"><label><input type="checkbox"> Show only contacts</label><label><input type="checkbox" id="incC" onchange="fTk()"> Include completed</label><select id="sF" onchange="fTk()"><option value="">status ▼</option><option>New</option><option>In Progress</option><option>Waiting</option></select></div><div id="tkL">';
+if(D.tk){D.tk.split('||').forEach(function(row){var f=row.split('~');if(f.length<2)return;
+  var id=f[0],sum=f[1],stat=f[2]||'',pri=f[3]||'',dt=f[4]||f[5]||'',own=f[5]||'';
+  var pc='p3';if(pri.indexOf('1')>-1||pri.toLowerCase().indexOf('critical')>-1)pc='p1';
+  if(pri.indexOf('2')>-1||pri.toLowerCase().indexOf('high')>-1)pc='p2';
+  if(pri.indexOf('4')>-1||pri.toLowerCase().indexOf('info')>-1)pc='p4';
+  var hl=stat.indexOf('>')>-1?' hl':'';
+  h+='<div class="ticket-row'+hl+'" data-s="'+e(sum).toLowerCase()+'" data-st="'+e(stat)+'" onclick="openCW(\'ServiceFV\',\''+e(id)+'\')">';
+  h+='<div class="tk-bullet"></div><div class="tk-body"><div class="tk-title">#'+e(id)+' '+e(sum)+'</div>';
+  if(pri)h+='<div class="tk-pri '+pc+'">'+e(pri)+'</div>';
+  if(dt)h+='<div class="tk-date">'+e(dt)+'</div>';
+  h+='</div><div class="tk-status">'+e(stat)+'</div><div class="tk-owner">'+e(own)+'</div></div>'})}
+else{h+='<div class="empty">No open tickets found</div>'}
+h+='</div></div>';
 
-// Tickets
-h+='<div class="tab-content active" id="tc0">';
-if(D.tk){
-  D.tk.split('||').forEach(function(row){
-    var f=row.split('~');if(f.length<2)return;
-    h+='<div class="ticket" onclick="openCW(\'ServiceFV\',\''+e(f[0])+'\')">';
-    h+='<div class="ticket-head"><span class="ticket-id">#'+e(f[0])+' '+e(f[1])+'</span></div>';
-    h+='<div class="ticket-meta">';
-    if(f[5])h+='<span class="badge b-gray">'+e(f[5])+'</span>';
-    h+='</div></div>';
-  });
-}else{h+='<div class="empty">No open tickets found</div>'}
-h+='</div>';
+// Opportunities
+h+='<div class="tab-panel" id="tp1"><div class="empty">No active opportunities</div></div>';
 
 // Projects
-h+='<div class="tab-content" id="tc1">';
-if(D.pj){
-  D.pj.split('||').forEach(function(row){
-    var f=row.split('~');if(f.length<2)return;
-    h+='<div class="project"><div class="project-head"><span class="project-name">'+e(f[1])+'</span>';
-    h+='<a class="project-link" onclick="openCW(\'ProjectHeaderFV\',\''+e(f[0])+'\')">view in CRM →</a></div>';
-    h+='<div class="row"><div class="k">Project #</div><div class="v">'+e(f[0])+'</div></div>';
-    h+='</div>';
-  });
-}else{h+='<div class="empty">No active projects</div>'}
+h+='<div class="tab-panel" id="tp2">';
+if(D.pj){D.pj.split('||').forEach(function(row){var f=row.split('~');if(f.length<2)return;
+  h+='<div class="project-block"><div class="project-head"><span class="project-name">'+e(f[1])+'</span>';
+  h+='<a class="project-link" onclick="openCW(\'ProjectHeaderFV\',\''+e(f[0])+'\');return false">🔗 view in CRM</a></div>';
+  h+='<div class="proj-row"><div class="prk">Project/Ticket Number</div><div class="prv">'+e(f[0])+'</div></div>';
+  if(f[2])h+='<div class="proj-row"><div class="prk">Current Stage</div><div class="prv">'+e(f[2])+'</div></div>';
+  if(f[3])h+='<div class="proj-row"><div class="prk">Manager</div><div class="prv">'+e(f[3])+'</div></div>';
+  h+='</div>'})}
+else{h+='<div class="empty">No active projects</div>'}
 h+='</div>';
 
-h+='<div class="footer">ConnectWise · CXone Screen Pop · '+new Date().toLocaleString()+'</div>';
+// IOC Alerts
+h+='<div class="tab-panel" id="tp3"><div class="empty">No active IOC alerts</div></div>';
+
+h+='</div>'; // left
+
+// RIGHT COLUMN
+h+='<div class="right">';
+// Account Team
+h+='<div class="panel"><div class="panel-head">Account Team</div>';
+[['Primary Engineer',D.pe],['Account Mgr',D.am],['vCIO',D.vc],['Solutions Engineer',D.sol]].forEach(function(t){
+  h+='<div class="panel-row"><div class="pk">'+t[0]+'</div><div class="pv">'+(e(t[1])||'—')+'</div></div>'});
+h+='</div>';
+
+// YOS + Services
+h+='<div style="display:flex;gap:10px;align-items:flex-start">';
+h+='<div class="panel" style="flex:1"><div class="panel-head">Services We Provide</div>';
+if(D.sv){D.sv.split('|').forEach(function(s){if(s)h+='<div class="svc-item">'+e(s)+'</div>'})}
+else{h+='<div class="empty">No services</div>'}
+h+='</div>';
+h+='<div class="yos-badge"><div class="yos-num">'+e(yr)+'</div><div class="yos-lbl">Company Years<br>of Service</div></div></div>';
+
+// Projects Corner
+if(D.pj){h+='<div class="panel"><div class="panel-head">Projects Corner</div>';
+  D.pj.split('||').forEach(function(row){var f=row.split('~');if(f.length<2)return;
+    h+='<div class="project-block"><div class="project-head"><span class="project-name" style="font-size:12px">'+e(f[1])+'</span>';
+    h+='<a class="project-link" onclick="openCW(\'ProjectHeaderFV\',\''+e(f[0])+'\');return false">🔗 view in CRM</a></div>';
+    h+='<div class="proj-row"><div class="prk">Project #</div><div class="prv">'+e(f[0])+'</div></div>';
+    if(f[2])h+='<div class="proj-row"><div class="prk">Stage</div><div class="prv">'+e(f[2])+'</div></div>';
+    if(f[3])h+='<div class="proj-row"><div class="prk">Manager</div><div class="prv">'+e(f[3])+'</div></div>';
+    h+='</div>'});
+  h+='</div>'}
+
+h+='</div></div>'; // right, main
 
 document.getElementById('app').innerHTML=h;
 
-function sw(n){
-  document.querySelectorAll('.tab').forEach(function(t,i){t.className='tab'+(i===n?' active':'')});
-  document.querySelectorAll('.tab-content').forEach(function(c,i){c.className='tab-content'+(i===n?' active':'')});
-}
+function stab(n){document.querySelectorAll('.tab-btn').forEach(function(t,i){t.className='tab-btn'+(i===n?' active':'')});
+  document.querySelectorAll('.tab-panel').forEach(function(p,i){p.className='tab-panel'+(i===n?' active':'')})}
+
+function fTk(){var q=(document.getElementById('tkS').value||'').toLowerCase(),sf=document.getElementById('sF').value;
+  document.querySelectorAll('.ticket-row').forEach(function(r){var s=r.getAttribute('data-s')||'',st=r.getAttribute('data-st')||'';
+    r.style.display=(!q||s.indexOf(q)>-1)&&(!sf||st.indexOf(sf)>-1)?'':'none'})}
 </script>
 </body>
 </html>
